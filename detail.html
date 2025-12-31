@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c0392b">
+    <title>详情内容 - 红韵辽科 抗联传承空间站</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .detail-header {
+            height: 40vh;
+            background: url('images/site-yang-tomb.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        .detail-content {
+            padding: 50px 0;
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 8px;
+            margin-top: -50px;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+        .back-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* 英雄详情页全屏模式 */
+        body.hero-detail-page {
+            background: var(--white);
+        }
+
+        body.hero-detail-page .detail-header {
+            display: none;
+        }
+
+        body.hero-detail-page main.container {
+            max-width: 100%;
+            padding: 0;
+            margin-top: 72px; /* Header height */
+        }
+
+        body.hero-detail-page .detail-content {
+            max-width: 100%;
+            margin: 0;
+            border-radius: 0;
+            padding: 60px 24px;
+            min-height: calc(100vh - 72px);
+            box-shadow: none;
+            background: transparent;
+        }
+
+        body.hero-detail-page .detail-content > * {
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 英雄详情页内部样式 */
+        .hero-detail-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .hero-header {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 30px;
+            margin-bottom: 20px;
+        }
+
+        .hero-portrait {
+            width: 300px;
+            height: 400px;
+            /* object-fit: cover; */
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 14px;
+            border: 2px dashed #ddd;
+        }
+        
+        /* 隐藏实际图片，只显示占位符 */
+        img.hero-portrait {
+            content: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"); /* 透明像素 */
+            position: relative;
+        }
+
+        /* 伪元素显示文字 */
+        img.hero-portrait::before {
+            content: "图片占位区域";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+        }
+
+        .hero-info {
+            flex: 1;
+        }
+
+        .hero-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .hero-meta {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .hero-body h4 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 15px;
+        }
+
+        .hero-body p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .hero-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .hero-portrait {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+                aspect-ratio: 3/4;
+            }
+
+            .hero-body h4 {
+                border-left: none;
+                border-bottom: 3px solid var(--primary-color);
+                padding-bottom: 5px;
+                padding-left: 0;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">红韵辽科 抗联传承空间</div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于抗联</a></li>
+                <li><a href="history.html">了解历史</a></li>
+                <li><a href="heroes.html">英雄人物</a></li>
+                <li><a href="sites.html">抗联遗址</a></li>
+            </ul>
+            <button class="theme-toggle" aria-label="切换主题">🌓</button>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="detail-header">
+        <h1 id="detail-title">详细内容</h1>
+    </div>
+
+    <main class="container">
+        <div class="detail-content">
+            <h2 id="detail-subtitle">加载中...</h2>
+            <div id="detail-body">
+                <p>这里是详细内容页面。点击不同的卡片会跳转到这里，并展示相关信息。</p>
+                <p>（此页面为演示用的通用详情页，实际项目中应为每个条目编写具体内容）</p>
+            </div>
+            <a href="javascript:history.back()" class="back-btn">返回上一页</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 红韵辽科 抗联传承空间站. 保留所有权利。</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // 动态详情页脚本
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const title = params.get('title');
+            const type = params.get('type');
+            
+            if (type === 'hero' || type === 'history') {
+                document.body.classList.add('hero-detail-page');
+            }
+            
+            if (title) {
+                document.getElementById('detail-title').textContent = title;
+                document.getElementById('detail-subtitle').textContent = '关于 ' + title;
+                document.title = title + ' - 红韵辽科 抗联传承空间站';
+            }
+            
+            const bodyContent = document.getElementById('detail-body');
+            
+            // 优先从字典获取内容
+            if (typeof contentData !== 'undefined' && contentData[title]) {
+                bodyContent.innerHTML = contentData[title];
+            } else {
+                // 回退到通用逻辑 (保留原有逻辑作为Fallback)
+                let contentHTML = '';
+                if (type === 'hero') {
+                    contentHTML = `
+                        <p><strong>${title}</strong> 是东北抗日联军的重要将领。在艰苦卓绝的抗日斗争中，率领部队与日伪军进行了殊死搏斗。</p>
+                        <p>即便在弹尽粮绝、身陷重围的情况下，依然保持着高昂的革命斗志，直至生命的最后一刻。</p>
+                        <p>其英勇事迹被后人广为传颂，是中华民族不屈精神的象征。</p>
+                    `;
+                } else if (type === 'site') {
+                    contentHTML = `
+                        <p>这里是 <strong>${title}</strong> 的详细介绍页面。</p>
+                        <p>作为重要的历史遗址，它见证了那段烽火连天的岁月。</p>
+                        <p>每年都有大量游客前来瞻仰，缅怀先烈，接受爱国主义教育。</p>
+                    `;
+                } else {
+                     contentHTML = `<p>暂无关于 ${title} 的详细资料。</p>`;
+                }
+                
+                if (contentHTML) {
+                    bodyContent.innerHTML = contentHTML;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
